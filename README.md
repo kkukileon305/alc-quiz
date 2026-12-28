@@ -57,9 +57,9 @@ Vercel **Storage → 데이터베이스** 또는 **Neon 콘솔**의 Tables / SQL
 
 이름·연락처 같은 개인정보는 받지 않아요.
 
-## GA4 이벤트 (GTM 컨테이너 GTM-5TD9TXBD)
+## GA4 이벤트 (Google 태그 GTM-5TD9TXBD)
 
-`src/app.html` 에 테스트 전용 GTM 코드가 들어 있어요. GTM 에서 **맞춤 이벤트 트리거**(이벤트 이름 그대로) + **GA4 이벤트 태그**를 만들면 GA4 로 들어가요.
+`src/app.html` 에 GA4 속성의 Google 태그가 들어 있고, `src/lib/track.ts` 가 `gtag('event', ...)` 로 이벤트를 바로 보내요. GTM 에서 따로 태그를 만들 필요가 없어요.
 
 | 이벤트 | 보내는 값 | 쓰임 |
 |---|---|---|
@@ -72,7 +72,7 @@ Vercel **Storage → 데이터베이스** 또는 **Neon 콘솔**의 Tables / SQL
 | `quiz_from_share` | `result_type` | 공유 → 새 참여 |
 | `quiz_restart`, `click_all_products` | `result_type` | 재참여, 사이트 유입 |
 
-GA4 에서 `click_buy` 를 **주요 이벤트**로 지정하고, `result_type`·`question`·`answer`·`product_id` 를 **맞춤 측정기준**으로 등록하면 보고서에서 나눠 볼 수 있어요.
+GA4 에서 `click_buy` 를 **주요 이벤트**로 지정하고, `result_type`·`question`·`answer`·`product_id`·`entry` 를 **맞춤 측정기준**(범위: 이벤트)으로 등록하면 보고서에서 나눠 볼 수 있어요.
 
 ### 교차 도메인
 테스트(vercel.app)에서 ALCskip 사이트로 넘어갈 때 같은 방문으로 이어 보려면 GA4 → **관리 → 데이터 스트림 → 태그 설정 → 도메인 구성**에 두 도메인을 모두 넣어요.
