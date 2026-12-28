@@ -1,0 +1,178 @@
+{
+	"hite-zero": {
+		"name": "하이트제로 0.00",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "13.8kcal · 350ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/alc-c2.webp",
+		"desc": "라거 · 가볍고 청량함 · 칼로리·당류 0"
+	},
+	"terra-zero": {
+		"name": "테라 제로 (캔)",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "0kcal · 350ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%85%8C%EB%9D%BC-%EC%A0%9C%EB%A1%9C-%EC%BA%94.png",
+		"desc": "라거 · 맥아 풍미 · 강한 탄산"
+	},
+	"terra-zero-bottle": {
+		"name": "테라 제로 (병 330·500ml)",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "0kcal · 330ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%85%8C%EB%9D%BC-%EC%A0%9C%EB%A1%9C-%EB%B3%91-330%C2%B7500ml.png",
+		"desc": "라거 · 맥아 풍미 · 강한 탄산"
+	},
+	"cass-zero": {
+		"name": "카스 제로",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "약 95kcal · 355ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EC%B9%B4%EC%8A%A4-%EC%A0%9C%EB%A1%9C.png",
+		"desc": "라거 · 깔끔함 · 청량감"
+	},
+	"cass-all-zero": {
+		"name": "카스 올제로",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "0kcal · 330ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/alc-c3.webp",
+		"desc": "라거 · 깔끔함 · 칼로리·당류 0"
+	},
+	"cass-lemon-zero": {
+		"name": "카스 레몬 스퀴즈 제로",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "약 125kcal · 355ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EC%B9%B4%EC%8A%A4-%EB%A0%88%EB%AA%AC-%EC%8A%A4%ED%80%B4%EC%A6%88-%EC%A0%9C%EB%A1%9C.png",
+		"desc": "과일맛 · 레몬 산미 · 달콤함"
+	},
+	"kloud-clear-zero": {
+		"name": "클라우드 클리어 제로",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "30kcal · 350ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%ED%81%B4%EB%A6%AC%EC%96%B4-%EC%A0%9C%EB%A1%9C.png",
+		"desc": "라거 · 깔끔함 · 당류 0"
+	},
+	"hite-pomelo": {
+		"name": "하이트제로 0.00 포멜로",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "13.2kcal · 350ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%95%98%EC%9D%B4%ED%8A%B8%EC%A0%9C%EB%A1%9C-0.00-%ED%8F%AC%EB%A9%9C%EB%A1%9C.png",
+		"desc": "과일맛 · 포멜로 향 · 달콤함"
+	},
+	"lpb-syrah": {
+		"name": "르쁘띠베레 시라 그르나슈",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "174kcal · 750ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/alc-c4.webp",
+		"desc": "레드 · 붉은 과일 · 후추 향"
+	},
+	"lpb-blanc": {
+		"name": "르쁘띠베레 블랑 드 블랑",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "126kcal · 750ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EB%A5%B4%EC%81%98%EB%9D%A0%EB%B2%A0%EB%A0%88-%EB%B8%94%EB%9E%91-%EB%93%9C-%EB%B8%94%EB%9E%91.png",
+		"desc": "화이트 · 산미 · 과일 향"
+	},
+	"non-series": {
+		"name": "논(NON) 시리즈",
+		"abv": "0.00 무알코올",
+		"zero": true,
+		"kcal": "18~40kcal · 150ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EB%85%BC%EC%8B%9C%EB%A6%AC%EC%A6%88.png",
+		"desc": "와인 대체 음료 · 맛별 산미·탄닌·향신료 (6종)"
+	},
+	"heineken-00": {
+		"name": "하이네켄 0.0",
+		"abv": "비알코올 0.03% 미만",
+		"zero": false,
+		"kcal": "69kcal · 330ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%95%98%EC%9D%B4%EB%84%A4%EC%BC%84-0.0.png",
+		"desc": "라거 · 은은한 몰트 단맛"
+	},
+	"tsingtao-na": {
+		"name": "칭따오 논알콜릭",
+		"abv": "비알코올 0.05%",
+		"zero": false,
+		"kcal": "65kcal · 330ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EC%B9%AD%EB%94%B0%EC%98%A4-%EB%85%BC%EC%95%8C%EC%BD%9C%EB%A6%AD.png",
+		"desc": "라거 · 깔끔함 · 가벼운 쌉쌀함"
+	},
+	"tsingtao-lemon": {
+		"name": "칭따오 논알콜릭 레몬",
+		"abv": "비알코올 0.05% (원제품 기준)",
+		"zero": false,
+		"kcal": "60kcal · 330ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EC%B9%AD%EB%94%B0%EC%98%A4-%EB%85%BC%EC%95%8C%EC%BD%9C%EB%A6%AD-%EB%A0%88%EB%AA%AC.png",
+		"desc": "과일맛 · 레몬 산미"
+	},
+	"budweiser-zero": {
+		"name": "버드와이저 제로",
+		"abv": "비알코올 0.05% 미만",
+		"zero": false,
+		"kcal": "50kcal · 355ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EB%B2%84%EB%93%9C%EC%99%80%EC%9D%B4%EC%A0%80-%EC%A0%9C%EB%A1%9C.png",
+		"desc": "라거 · 가볍고 부드러움"
+	},
+	"guinness-00": {
+		"name": "기네스 0.0",
+		"abv": "비알코올 0.05% 미만",
+		"zero": false,
+		"kcal": "75kcal · 440ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EA%B8%B0%EB%84%A4%EC%8A%A4-0.0.png",
+		"desc": "흑맥주 · 로스팅 · 커피·초콜릿 향"
+	},
+	"hoegaarden-zero": {
+		"name": "호가든 제로",
+		"abv": "비알코올 1% 미만",
+		"zero": false,
+		"kcal": "150kcal · 500ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%98%B8%EA%B0%80%EB%93%A0-%EC%A0%9C%EB%A1%9C.png",
+		"desc": "밀맥주 · 오렌지 껍질·고수 향 · 부드러움"
+	},
+	"kloud-na": {
+		"name": "클라우드 논알콜릭",
+		"abv": "비알코올 1% 미만",
+		"zero": false,
+		"kcal": "50kcal · 350ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%85%BC%EC%95%8C%EC%BD%9C%EB%A6%AD.png",
+		"desc": "라거 · 맥아 풍미 · 저칼로리"
+	},
+	"kloud-clear": {
+		"name": "클라우드 클리어",
+		"abv": "비알코올 0.5%",
+		"zero": false,
+		"kcal": "90kcal · 355ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%ED%81%B4%EB%A6%AC%EC%96%B4.png",
+		"desc": "라거 · 깔끔함"
+	},
+	"natureo": {
+		"name": "나투레오 (토레스)",
+		"abv": "비알코올 0.0%",
+		"zero": false,
+		"kcal": "26kcal · 100ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EB%82%98%ED%88%AC%EB%A0%88%EC%98%A4-%ED%86%A0%EB%A0%88%EC%8A%A4.png",
+		"desc": "와인 · 탈알코올 · 과일 향"
+	},
+	"erdinger-af": {
+		"name": "에딩거 알콜프리",
+		"abv": "비알코올 1% 미만",
+		"zero": false,
+		"kcal": "125kcal · 500ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%EC%97%90%EB%94%A9%EA%B1%B0-%EC%95%8C%EC%BD%9C%ED%94%84%EB%A6%AC.png",
+		"desc": "밀맥주 · 바나나·정향 향 · 부드러움"
+	},
+	"clausthaler": {
+		"name": "클라우스탈러 오리지널",
+		"abv": "비알코올 1% 미만",
+		"zero": false,
+		"kcal": "86kcal · 330ml",
+		"img": "https://kkukileon305.mycafe24.com/wp-content/uploads/2026/12/%ED%81%B4%EB%9D%BC%EC%9A%B0%EC%8A%A4%ED%83%88%EB%9F%AC-%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90.png",
+		"desc": "라거 · 몰트 · 쌉쌀함"
+	}
+}
