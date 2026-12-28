@@ -2,18 +2,25 @@ import { browser } from '$app/env';
 
 declare global {
 	interface Window {
-		dataLayer?: Record<string, unknown>[];
+		dataLayer?: unknown[];
+		gtag?: (...args: unknown[]) => void;
 	}
 }
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 export type Utm = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
-/** GTM(dataLayer)으로 이벤트 보내기. GA4 이벤트 이름은 event 값 그대로 써요. */
+/** GA4 이벤트 보내기(Google 태그의 gtag). 이벤트 이름과 매개변수가 GA4에 그대로 들어가요. */
 export function track(event: string, params: Record<string, unknown> = {}): void {
 	if (!browser) return;
 	window.dataLayer = window.dataLayer || [];
-	window.dataLayer.push({ event, ...params });
+	if (typeof window.gtag !== 'function') {
+		window.gtag = function () {
+			// eslint-disable-next-line prefer-rest-params
+			window.dataLayer!.push(arguments);
+		};
+	}
+	window.gtag('event', event, params);
 }
 
 /** 처음 들어온 URL의 UTM을 세션 동안 기억해요(테스트 중 페이지가 바뀌어도 유지). */
