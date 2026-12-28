@@ -21,7 +21,14 @@ export function track(event: string, params: Record<string, unknown> = {}): void
 			window.dataLayer!.push(arguments);
 		};
 	}
-	window.gtag('event', event, params);
+	// ?debug=1 로 켠 탭이면 이벤트마다 debug_mode 를 붙여서 GA4 DebugView 에 보이게 해요.
+	let debug = false;
+	try {
+		debug = sessionStorage.getItem('zq_debug') === '1';
+	} catch {
+		/* 저장소를 못 쓰는 환경이면 디버그 없이 보내요 */
+	}
+	window.gtag('event', event, debug ? { ...params, debug_mode: true } : params);
 }
 
 /** 처음 들어온 URL의 UTM을 세션 동안 기억해요(테스트 중 페이지가 바뀌어도 유지). */
