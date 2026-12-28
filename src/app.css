@@ -20,7 +20,12 @@ button { font: inherit; color: inherit; }
 .brand span { color: var(--wine); }
 .tag { font-size: 11px; letter-spacing: 3px; color: var(--mut); }
 main { flex: 1; display: flex; flex-direction: column; }
-.foot { padding: 28px 0 24px; font-size: 12px; color: var(--mut); text-align: center; }
+.foot { padding: 28px 0 24px; font-size: 12px; line-height: 1.7; color: var(--mut); text-align: center; }
+.foot p { margin: 0; }
+.foot .info { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin: 4px 0; }
+.foot a { text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.foot strong { color: var(--ink); font-weight: 700; }
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 56px; border: 0; border-radius: 14px; background: var(--olive); color: #f5f0e4; font-size: 17px; font-weight: 700; cursor: pointer; text-decoration: none; transition: background 0.15s, transform 0.1s; }
 .btn:hover { background: #45493a; }
 .btn:active { transform: scale(0.99); }
