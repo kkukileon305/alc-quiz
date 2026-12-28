@@ -1,7 +1,7 @@
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
 	import '../app.css';
-	import { OPERATOR, SITE } from '#lib/quiz.ts';
+	import { OPERATOR } from '#lib/quiz.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -13,7 +13,7 @@
 
 <div class="shell">
 	<header class="top">
-		<a class="brand" href={SITE} target="_blank" rel="noopener">ALC<span>skip</span></a>
+		<a class="brand" href="/">ALC<span>skip</span></a>
 		<span class="tag">ZERO DRINK TEST</span>
 	</header>
 	<main>
