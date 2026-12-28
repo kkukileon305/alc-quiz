@@ -57,9 +57,9 @@ Vercel **Storage → 데이터베이스** 또는 **Neon 콘솔**의 Tables / SQL
 
 이름·연락처 같은 개인정보는 받지 않아요.
 
-## GA4 이벤트 (GTM 컨테이너 GTM-KCHRRQGH)
+## GA4 이벤트 (GTM 컨테이너 GTM-5TD9TXBD)
 
-`src/app.html` 에 ALCskip GTM 코드가 들어 있어요. GTM 에서 **맞춤 이벤트 트리거**(이벤트 이름 그대로) + **GA4 이벤트 태그**를 만들면 GA4 로 들어가요.
+`src/app.html` 에 테스트 전용 GTM 코드가 들어 있어요. GTM 에서 **맞춤 이벤트 트리거**(이벤트 이름 그대로) + **GA4 이벤트 태그**를 만들면 GA4 로 들어가요.
 
 | 이벤트 | 보내는 값 | 쓰임 |
 |---|---|---|
