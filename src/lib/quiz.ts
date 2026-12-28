@@ -2,6 +2,9 @@ import productsJson from './products.json';
 import type { Answers, Product, Question, ResultType, TypeKey } from './types';
 
 export const SITE = 'https://kkukileon305.mycafe24.com';
+
+/** 하단과 개인정보처리방침에 표시하는 운영자 정보 */
+export const OPERATOR = { name: '이다익', email: 'kkukileon305@gmail.com' } as const;
 export const products = productsJson as Record<string, Product>;
 
 /** 질문 = 설문 문항. key와 v 값이 GA4와 구글 시트에 그대로 저장돼요. */
