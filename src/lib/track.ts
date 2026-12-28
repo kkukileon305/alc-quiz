@@ -58,7 +58,7 @@ export function sessionId(): string {
 	}
 }
 
-/** 응답 한 줄을 서버(/api/response)로 보내요. 서버가 구글 시트에 기록해요. */
+/** 응답 한 줄을 서버(/api/response)로 보내요. 서버가 DB에 저장해요. */
 export function sendResponse(payload: Record<string, unknown>): void {
 	if (!browser) return;
 	const body = JSON.stringify(payload);
