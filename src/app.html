@@ -13,7 +13,16 @@
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
-			gtag('config', 'G-WVW3DWV574');
+			// 주소에 ?debug=1 을 붙이면 이 탭에서 GA4 DebugView 모드가 켜져요(?debug=0 으로 끄기).
+			var dbg = false;
+			try {
+				var q = new URLSearchParams(location.search).get('debug');
+				if (q === '1') sessionStorage.setItem('zq_debug', '1');
+				if (q === '0') sessionStorage.removeItem('zq_debug');
+				dbg = sessionStorage.getItem('zq_debug') === '1';
+			} catch (e) {}
+			if (dbg) gtag('config', 'G-WVW3DWV574', { debug_mode: true });
+			else gtag('config', 'G-WVW3DWV574');
 		</script>
 		%sveltekit.head%
 	</head>
