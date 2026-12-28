@@ -57,9 +57,10 @@ Vercel **Storage → 데이터베이스** 또는 **Neon 콘솔**의 Tables / SQL
 
 이름·연락처 같은 개인정보는 받지 않아요.
 
-## GA4 이벤트 (Google 태그 GTM-5TD9TXBD)
+## GA4 이벤트 (GTM 컨테이너 GTM-MSG3ZXQQ)
 
-`src/app.html` 에 GA4 속성의 Google 태그가 들어 있고, `src/lib/track.ts` 가 `gtag('event', ...)` 로 이벤트를 바로 보내요. GTM 에서 따로 태그를 만들 필요가 없어요.
+`src/app.html` 에 GTM 코드가 있고, `src/lib/track.ts` 가 이벤트를 `dataLayer` 에 넣어요. GTM 에서 맞춤 이벤트 트리거 + GA4 이벤트 태그로 GA4 에 보내요.
+매개변수 10개(`result_type`, `question`, `answer`, `step`, `zero_only`, `duration_sec`, `entry`, `product_id`, `product_name`, `method`)는 이벤트마다 전부 다시 채워서, 앞 이벤트의 값이 남지 않아요.
 
 | 이벤트 | 보내는 값 | 쓰임 |
 |---|---|---|
