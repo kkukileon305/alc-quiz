@@ -3,24 +3,24 @@ import { browser } from '$app/env';
 declare global {
 	interface Window {
 		dataLayer?: unknown[];
-		gtag?: (...args: unknown[]) => void;
 	}
 }
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 export type Utm = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
-/** GA4 이벤트 보내기(Google 태그의 gtag). 이벤트 이름과 매개변수가 GA4에 그대로 들어가요. */
+/** 이벤트에 붙는 매개변수 이름. GTM 데이터 영역 변수와 같은 이름이에요. */
+const PARAM_KEYS = ['result_type', 'question', 'answer', 'step', 'zero_only', 'duration_sec', 'entry', 'product_id', 'product_name', 'method'] as const;
+
+/**
+ * GTM(dataLayer)으로 이벤트 보내기. GTM의 맞춤 이벤트 트리거가 event 이름으로 받아요.
+ * 앞 이벤트의 값이 남지 않도록 매개변수를 매번 전부 다시 채워요(없는 값은 undefined).
+ */
 export function track(event: string, params: Record<string, unknown> = {}): void {
 	if (!browser) return;
 	window.dataLayer = window.dataLayer || [];
-	if (typeof window.gtag !== 'function') {
-		window.gtag = function () {
-			// eslint-disable-next-line prefer-rest-params
-			window.dataLayer!.push(arguments);
-		};
-	}
-	window.gtag('event', event, params);
+	const reset = Object.fromEntries(PARAM_KEYS.map((k) => [k, undefined]));
+	window.dataLayer.push({ ...reset, ...params, event });
 }
 
 /** 처음 들어온 URL의 UTM을 세션 동안 기억해요(테스트 중 페이지가 바뀌어도 유지). */
