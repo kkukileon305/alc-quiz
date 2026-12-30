@@ -1,13 +1,16 @@
 <script lang="ts">
-	import { DRINKS, FOODS, QUESTIONS, questionUrl, type Food, type QuestionKey } from '#lib/landing.ts';
+	import { FOODS, MOMENTS, QUESTIONS, TASTES, questionUrl, resultFor, type FoodKey, type MomentKey, type QuestionKey, type TasteKey } from '#lib/landing.ts';
 	import { getUtm, sendResponse, sessionId, track } from '#lib/track.ts';
 	import { tick } from 'svelte';
 
-	let food = $state<Food | null>(null);
+	let step = $state(0); // 0: 자리, 1: 맛, 2: 안주, 3: 결과
+	let moment = $state<MomentKey | null>(null);
+	let taste = $state<TasteKey | null>(null);
+	let food = $state<FoodKey | null>(null);
 	let startedAt = 0;
 	let heading = $state<HTMLHeadingElement>();
 
-	const drink = $derived(food ? DRINKS[food.drink] : null);
+	const result = $derived(moment && taste && food ? resultFor(moment, taste, food) : null);
 
 	async function show() {
 		await tick();
@@ -15,44 +18,72 @@
 		heading?.focus({ preventScroll: true });
 	}
 
-	/** 안주 선택: 처음 고를 때(first)와 결과에서 바꿀 때(change)를 나눠서 기록해요 */
-	function pick(f: Food, entry: 'first' | 'change') {
-		if (!startedAt) startedAt = Date.now();
-		food = f;
-		const d = DRINKS[f.drink];
-		track('food_select', { question: 'food', answer: f.key, entry });
-		track('result_view', { product_id: d.id, product_name: d.name, answer: f.key, entry });
-		sendResponse({
-			type: d.id,
-			food: f.key,
-			entry,
-			session_id: sessionId(),
-			utm: getUtm(),
-			duration_sec: Math.round((Date.now() - startedAt) / 1000)
-		});
+	function finish(entry: 'first' | 'change') {
+		if (!moment || !taste || !food) return;
+		const r = resultFor(moment, taste, food);
+		const duration = Math.round((Date.now() - startedAt) / 1000);
+		const p = { result_type: r.type, product_id: r.id, product_name: r.name, answer: food };
+		if (entry === 'first') track('quiz_complete', { ...p, duration_sec: duration });
+		track('result_view', { ...p, entry });
+		sendResponse({ type: r.type, product: r.id, moment, taste, food, entry, session_id: sessionId(), utm: getUtm(), duration_sec: duration });
+	}
+
+	function answer(q: 'moment' | 'taste' | 'food', v: string) {
+		if (step === 0 && !startedAt) {
+			startedAt = Date.now();
+			track('quiz_start');
+		}
+		track('quiz_answer', { question: q, answer: v, step: step + 1 });
+		if (q === 'moment') moment = v as MomentKey;
+		if (q === 'taste') taste = v as TasteKey;
+		if (q === 'food') food = v as FoodKey;
+		step += 1;
+		if (step === 3) finish('first');
+		show();
+	}
+
+	/** 결과에서 안주만 바꾸기 */
+	function changeFood(v: FoodKey) {
+		track('quiz_answer', { question: 'food', answer: v, step: 3, entry: 'change' });
+		food = v;
+		finish('change');
 		show();
 	}
 
 	function back() {
-		track('back_click', { answer: food?.key });
-		food = null;
+		track('back_click', { step: step + 1 });
+		step -= 1;
+		show();
+	}
+
+	function restart() {
+		track('quiz_restart', { result_type: result?.type });
+		step = 0;
+		moment = taste = food = null;
+		startedAt = 0;
 		show();
 	}
 
 	function ask(q: QuestionKey) {
-		if (!food || !drink) return;
-		const p = { product_id: drink.id, product_name: drink.name, answer: food.key };
-		// '어디서 사?'는 구매 의향이라 기존 핵심 전환 이름(click_buy)을 그대로 써요
-		if (q === 'where_buy') track('click_buy', p);
-		else track('click_question', { ...p, question: q });
+		if (!result || !food) return;
+		// 랜딩의 목표 = mycafe 사이트로 보내기. 버튼 3개 모두 하나의 핵심 이벤트로 재요.
+		// destination 으로 어느 버튼(=어느 mycafe 페이지)으로 갔는지 나눠 봐요.
+		track('go_mycafe', {
+			destination: q,
+			result_type: result.type,
+			product_id: result.id,
+			product_name: result.name,
+			answer: food,
+			link_url: questionUrl(q, result)
+		});
 	}
 </script>
 
 <svelte:head>
-	<title>회식 때 뭘로 짠하지? 안주별 무알콜 0.00 추천 · ALCskip</title>
-	<meta name="description" content="회식 안주만 고르면 알콜 0.00 무알콜 맥주를 골라 드려요. 추천 이유와 주문하는 말, 파는 곳까지 한 화면에서 확인하세요." />
-	<meta property="og:title" content="회식 때 뭘로 짠하지? · ALCskip" />
-	<meta property="og:description" content="안주만 고르면 알콜 0.00 무알콜을 골라 드려요." />
+	<title>알쓰도 취향이 있거든요 · 나에게 맞는 논알콜 찾기 · ALCskip</title>
+	<meta name="description" content="언제까지 술자리에서 콜라만 마실 건가요? 자리, 맛, 안주 3가지만 고르면 어울리는 알콜 0.00 논알콜과 파는 곳까지 알려 드려요." />
+	<meta property="og:title" content="알쓰도 취향이 있거든요 · ALCskip" />
+	<meta property="og:description" content="질문 3개면 나에게 어울리는 논알콜을 골라 드려요." />
 	<meta property="og:type" content="website" />
 	<meta name="twitter:card" content="summary" />
 </svelte:head>
@@ -60,42 +91,68 @@
 <main class="lp">
 	<header>
 		<a class="logo" href="/" aria-label="ALCskip 처음으로"><s>ALC</s>skip</a>
-		{#if food}<button class="t" type="button" onclick={back}>뒤로</button>{/if}
+		{#if step > 0}<button class="t" type="button" onclick={back}>뒤로</button>{/if}
 	</header>
 
-	{#if !food}
-		<h1 tabindex="-1" bind:this={heading}>회식 때<br />뭘로<br />짠하지?</h1>
-		<p>안주만 고르면 논알콜을 골라 드려요.<br />알콜 0.00인 것만 골라요.</p>
+	{#if step === 0}
+		<h1 tabindex="-1" bind:this={heading}>알쓰도<br />취향이<br />있거든요.</h1>
+		<p>언제까지 술자리에서 콜라만 마실 건가요?<br />당신에게 어울리는 논알콜을 골라드릴게요.</p>
 		<div class="pickers">
-			<h2>안주가 뭐예요?</h2>
-			{#each FOODS as f (f.key)}
-				<button class="o" type="button" onclick={() => pick(f, 'first')}>{f.label}</button>
+			<h2>오늘은 어떤 자리인가요?</h2>
+			{#each MOMENTS as o (o.key)}
+				<button class="o" type="button" onclick={() => answer('moment', o.key)}><span class="ic" aria-hidden="true">{o.icon}</span>{o.label}</button>
+			{/each}
+			<small>30초면 충분해요. 음료 추천부터 판매처까지!</small>
+		</div>
+	{:else if step === 1}
+		<p class="step">2 / 3</p>
+		<h1 class="qh" tabindex="-1" bind:this={heading}>그렇다면<br />어떤 맛이<br />당기세요?</h1>
+		<div class="pickers">
+			{#each TASTES as o (o.key)}
+				<button class="o" type="button" onclick={() => answer('taste', o.key)}><span class="ic" aria-hidden="true">{o.icon}</span>{o.label}</button>
 			{/each}
 		</div>
-	{:else if drink}
-		<p class="for">{food.key === 'none' ? '안주 없을 땐' : food.label + '엔'}</p>
-		<h1 class="name" tabindex="-1" bind:this={heading}>{drink.name}</h1>
+	{:else if step === 2}
+		<p class="step">3 / 3</p>
+		<h1 class="qh" tabindex="-1" bind:this={heading}>오늘 함께<br />먹을 안주는?</h1>
+		<div class="pickers g3">
+			{#each FOODS as o (o.key)}
+				<button class="o tile" type="button" onclick={() => answer('food', o.key)}><span class="big" aria-hidden="true">{o.icon}</span>{o.label}</button>
+			{/each}
+		</div>
+	{:else if result}
+		<p class="for">오늘의 맞춤 논알콜</p>
+		<h1 class="type" tabindex="-1" bind:this={heading}>{result.title}</h1>
 		<div class="card">
-			<img src={drink.img} alt={drink.name} style:background={drink.bg} />
-			<p>{food.why}.<br />알콜 0.00, 들어 있지 않아요.</p>
+			<img src={result.img} alt={result.name} style:background={result.bg} />
+			<div class="cb">
+				<p class="dn">{result.name}</p>
+				<p>{result.why}. {result.tip}.<br />알콜 0.00, 들어 있지 않아요.</p>
+			</div>
 		</div>
 
-		<h2 class="s">이렇게 시키면 돼요</h2>
-		<p class="q">“{drink.name} 있어요?”</p>
+		{#if moment === 'home'}
+			<h2 class="s">이렇게 찾으면 돼요</h2>
+			<p class="q">편의점에서 “{result.name}”</p>
+		{:else}
+			<h2 class="s">이렇게 시키면 돼요</h2>
+			<p class="q">“{result.name} 있어요?”</p>
+		{/if}
 
 		<h2 class="s">또 궁금한 거 있어요?</h2>
 		{#each QUESTIONS as q (q.key)}
-			<a class="o qq" href={questionUrl(q.key, drink.id, food.key)} target="_blank" rel="noopener" onclick={() => ask(q.key)}>
+			<a class="o qq" href={questionUrl(q.key, result)} target="_blank" rel="noopener" onclick={() => ask(q.key)}>
 				{q.label}<span aria-hidden="true">→</span>
 			</a>
 		{/each}
 
 		<h2 class="s">안주가 바뀌었어요?</h2>
 		<div class="g">
-			{#each FOODS.filter((f) => f.key !== food?.key) as f (f.key)}
-				<button class="o" type="button" onclick={() => pick(f, 'change')}>{f.label}</button>
+			{#each FOODS.filter((f) => f.key !== food) as f (f.key)}
+				<button class="o" type="button" onclick={() => changeFood(f.key)}>{f.label}</button>
 			{/each}
 		</div>
+		<button class="t again" type="button" onclick={restart}>처음부터 다시 하기</button>
 		<small>파는 곳은 가게마다 달라요. 만 19세 이상.</small>
 	{/if}
 </main>
@@ -106,23 +163,31 @@
 	.logo { font: 700 28px/1 Gaegu, cursive; color: inherit; text-decoration: none; }
 	h1, h2, .o { font-family: 'Black Han Sans', sans-serif; font-weight: 400; margin: 0; outline: 0; }
 	h1 { font-size: clamp(42px, 13vw, 56px); line-height: 1.06; margin: 14px 0 12px; }
-	h1.name { margin: 2px 0 0; }
-	h2 { font-size: 32px; line-height: 1.1; }
+	h1.qh { font-size: clamp(38px, 11.5vw, 50px); margin-top: 4px; }
+	h1.type { font-size: clamp(32px, 9.6vw, 42px); line-height: 1.15; margin: 4px 0 0; }
+	h2 { font-size: 30px; line-height: 1.15; }
 	p { margin: 0; }
-	.pickers { margin-top: auto; padding-top: 28px; }
+	.step { margin-top: 8px; font-size: 14px; letter-spacing: 1px; }
+	.pickers { margin-top: auto; padding-top: 24px; }
 	.pickers h2 { padding: 0 0 4px; }
-	.for { margin-top: 6px; }
-	.o { display: flex; width: 100%; border: 0; border-radius: 10px; background: var(--k); color: var(--w); font-size: 25px; line-height: 1.15; padding: 21px 20px; margin-top: 10px; text-align: left; cursor: pointer; text-decoration: none; }
+	.for { margin-top: 6px; font-size: 15px; }
+	.o { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 10px; background: var(--k); color: var(--w); font-size: 22px; line-height: 1.2; padding: 19px 18px; margin-top: 10px; text-align: left; cursor: pointer; text-decoration: none; }
 	.o:active { transform: scale(0.99); }
-	.qq { justify-content: space-between; gap: 10px; }
+	.ic { flex: none; font-size: 22px; }
+	.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+	.tile { flex-direction: column; justify-content: center; gap: 8px; margin: 0; padding: 18px 6px; text-align: center; font-size: 18px; min-height: 118px; }
+	.big { font-size: 38px; line-height: 1; }
+	.qq { justify-content: space-between; }
 	.t { background: none; border: 0; font: inherit; color: inherit; min-height: 44px; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+	.again { align-self: center; margin-top: 18px; }
 	.card { background: var(--w); border-radius: 14px; overflow: hidden; margin-top: 14px; }
 	.card img { display: block; width: 100%; height: clamp(150px, 26vh, 230px); object-fit: contain; padding: 12px 0; }
-	.card p { padding: 14px 18px 16px; }
+	.cb { padding: 14px 18px 16px; }
+	.dn { font: 400 26px/1.2 'Black Han Sans', sans-serif; margin-bottom: 6px; }
 	h2.s { padding-top: 26px; font-size: 28px; }
-	.q { font: 400 27px/1.2 'Black Han Sans', sans-serif; background: var(--w); border-radius: 4px 18px 18px 18px; padding: 18px; margin-top: 10px; }
+	.q { font: 400 26px/1.25 'Black Han Sans', sans-serif; background: var(--w); border-radius: 4px 18px 18px 18px; padding: 18px; margin-top: 10px; }
 	.g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-	.g .o { justify-content: center; background: none; color: var(--k); border: 2px solid var(--k); font-size: 20px; padding: 20px 6px; text-align: center; }
-	small { display: block; font-size: 13px; font-weight: 500; text-align: center; margin-top: 12px; }
+	.g .o { justify-content: center; background: none; color: var(--k); border: 2px solid var(--k); font-size: 17px; padding: 16px 4px; margin: 0; text-align: center; }
+	small { display: block; font-size: 13px; font-weight: 500; text-align: center; margin-top: 14px; }
 	:focus-visible { outline: 4px solid #c6301f; outline-offset: 3px; }
 </style>
