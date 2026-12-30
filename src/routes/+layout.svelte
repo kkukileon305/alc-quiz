@@ -14,6 +14,9 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 	<link rel="canonical" href={canonical} />
+	<meta property="og:site_name" content="ALCskip" />
+	<meta property="og:locale" content="ko_KR" />
+	<meta property="og:url" content={canonical} />
 </svelte:head>
 
 <div class="shell">
