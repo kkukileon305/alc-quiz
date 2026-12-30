@@ -1,14 +1,19 @@
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
 	import '../app.css';
-	import { OPERATOR } from '#lib/quiz.ts';
+	import { OPERATOR, QUIZ_ORIGIN } from '#lib/quiz.ts';
+	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	// 대표 주소: UTM 같은 쿼리를 뺀 경로만 써서, 같은 페이지가 여러 주소로 잡히지 않게 해요.
+	const canonical = $derived(QUIZ_ORIGIN + page.url.pathname);
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<link rel="canonical" href={canonical} />
 </svelte:head>
 
 <div class="shell">
