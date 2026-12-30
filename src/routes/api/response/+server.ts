@@ -1,12 +1,13 @@
-import { isDrinkId, isFoodKey } from '#lib/landing.ts';
+import { FOODS, MOMENTS, TASTES, isDrinkId, isKey, isTypeKey } from '#lib/landing.ts';
 import { ensureTable, sql } from '#lib/server/db.ts';
 import type { RequestHandler } from './$types';
 
 const clip = (v: unknown, n = 100) => (typeof v === 'string' && v ? v.slice(0, n) : null);
 
 /**
- * 안주 선택 한 번을 검증해서 Neon(Postgres)의 responses 테이블에 저장해요.
- * 예전 퀴즈와 같은 테이블을 쓰고, 랜딩 기록은 moment='hoesik', taste=안주, result_type=추천 음료로 남겨요.
+ * 퀴즈 결과 한 번을 검증해서 Neon(Postgres)의 responses 테이블에 저장해요.
+ * 예전 퀴즈와 같은 테이블을 써요:
+ * result_type=결과 유형, moment=자리, taste=맛, reason=안주, channel=추천 음료, aware=first/change.
  * DB 주소는 서버 환경변수에만 있어서 브라우저에는 노출되지 않아요.
  */
 export const POST: RequestHandler = async ({ request }) => {
@@ -17,7 +18,9 @@ export const POST: RequestHandler = async ({ request }) => {
 		return new Response('bad json', { status: 400 });
 	}
 
-	if (!isDrinkId(data.type) || !isFoodKey(data.food)) return new Response('bad value', { status: 400 });
+	if (!isTypeKey(data.type) || !isDrinkId(data.product) || !isKey(MOMENTS, data.moment) || !isKey(TASTES, data.taste) || !isKey(FOODS, data.food)) {
+		return new Response('bad value', { status: 400 });
+	}
 	const entry = data.entry === 'change' ? 'change' : 'first';
 
 	const utm = (data.utm ?? {}) as Record<string, unknown>;
@@ -32,10 +35,10 @@ export const POST: RequestHandler = async ({ request }) => {
 		await ensureTable();
 		await sql`
 			INSERT INTO responses
-				(session_id, result_type, zero_only, moment, taste, reason,
+				(session_id, result_type, zero_only, moment, taste, reason, channel, aware,
 				 utm_source, utm_medium, utm_campaign, utm_content, utm_term, duration_sec, device)
 			VALUES
-				(${clip(data.session_id, 40)}, ${data.type}, true, 'hoesik', ${data.food}, ${entry},
+				(${clip(data.session_id, 40)}, ${data.type}, true, ${data.moment}, ${data.taste}, ${data.food}, ${data.product}, ${entry},
 				 ${clip(utm.utm_source)}, ${clip(utm.utm_medium)}, ${clip(utm.utm_campaign)}, ${clip(utm.utm_content)}, ${clip(utm.utm_term)},
 				 ${duration}, ${device})`;
 	} catch (e) {
