@@ -1,17 +1,14 @@
 :root {
-	--k: #16150f;
-	--w: #fffdf6;
-	--y: #f5c64a;
+	--bg: #6b1e2e;    /* 버건디: 배경 */
+	--iv: #f6efe0;    /* 아이보리: 버튼, 배경 위 글씨 */
+	--ol: #4f5f2a;    /* 올리브 그린: 버튼 안 글씨 */
 	/* 개인정보처리방침 페이지에서 쓰는 색 */
-	--ink: #16150f;
-	--mut: #5c5640;
-	--line: #16150f;
-	--paper: #fffdf6;
-	--wine: #7a2639;
+	--mut: #e2cfc0;
+	--wine: #f6efe0;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
-body { color-scheme: light; background: var(--y); color: var(--k); font: 700 17px/1.45 'Noto Sans KR', sans-serif; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+body { color-scheme: light; background: var(--bg); color: var(--iv); font: 700 17px/1.45 'Noto Sans KR', sans-serif; word-break: keep-all; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 .foot { max-width: 430px; margin: 0 auto; padding: 8px 20px 28px; font-size: 12px; font-weight: 500; line-height: 1.7; text-align: center; }
@@ -19,5 +16,5 @@ button { font: inherit; color: inherit; }
 .foot .info { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin-bottom: 2px; }
 .foot a { text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
-.btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border: 0; border-radius: 10px; background: var(--k); color: var(--w); font-size: 17px; text-decoration: none; }
-.btn.ghost { background: transparent; color: var(--k); border: 2px solid var(--k); }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border: 0; border-radius: 10px; background: var(--iv); color: var(--ol); font-size: 17px; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--iv); border: 2px solid var(--iv); }
