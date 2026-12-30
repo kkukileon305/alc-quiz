@@ -1,11 +1,12 @@
-import { allowed, isTypeKey } from '#lib/quiz.ts';
+import { isDrinkId, isFoodKey } from '#lib/landing.ts';
 import { ensureTable, sql } from '#lib/server/db.ts';
 import type { RequestHandler } from './$types';
 
 const clip = (v: unknown, n = 100) => (typeof v === 'string' && v ? v.slice(0, n) : null);
 
 /**
- * 테스트 응답 한 줄을 검증해서 Neon(Postgres)의 responses 테이블에 저장해요.
+ * 안주 선택 한 번을 검증해서 Neon(Postgres)의 responses 테이블에 저장해요.
+ * 예전 퀴즈와 같은 테이블을 쓰고, 랜딩 기록은 moment='hoesik', taste=안주, result_type=추천 음료로 남겨요.
  * DB 주소는 서버 환경변수에만 있어서 브라우저에는 노출되지 않아요.
  */
 export const POST: RequestHandler = async ({ request }) => {
@@ -16,15 +17,8 @@ export const POST: RequestHandler = async ({ request }) => {
 		return new Response('bad json', { status: 400 });
 	}
 
-	// 허용된 값만 통과(엉뚱한 값이나 긴 문자열이 쌓이지 않게)
-	const raw = (data.answers ?? {}) as Record<string, unknown>;
-	const a: Record<string, string | null> = {};
-	for (const key of Object.keys(allowed)) {
-		const v = raw[key];
-		a[key] = typeof v === 'string' && allowed[key].includes(v) ? v : null;
-	}
-	const type = clip(data.type, 20) ?? '';
-	if (!isTypeKey(type)) return new Response('bad type', { status: 400 });
+	if (!isDrinkId(data.type) || !isFoodKey(data.food)) return new Response('bad value', { status: 400 });
+	const entry = data.entry === 'change' ? 'change' : 'first';
 
 	const utm = (data.utm ?? {}) as Record<string, unknown>;
 	const duration = typeof data.duration_sec === 'number' && data.duration_sec >= 0 ? Math.min(Math.round(data.duration_sec), 86400) : null;
@@ -38,15 +32,14 @@ export const POST: RequestHandler = async ({ request }) => {
 		await ensureTable();
 		await sql`
 			INSERT INTO responses
-				(session_id, result_type, zero_only, moment, taste, reason, channel, aware, age,
+				(session_id, result_type, zero_only, moment, taste, reason,
 				 utm_source, utm_medium, utm_campaign, utm_content, utm_term, duration_sec, device)
 			VALUES
-				(${clip(data.session_id, 40)}, ${type}, ${data.zero_only === true},
-				 ${a.moment}, ${a.taste}, ${a.reason}, ${a.channel}, ${a.aware}, ${a.age},
+				(${clip(data.session_id, 40)}, ${data.type}, true, 'hoesik', ${data.food}, ${entry},
 				 ${clip(utm.utm_source)}, ${clip(utm.utm_medium)}, ${clip(utm.utm_campaign)}, ${clip(utm.utm_content)}, ${clip(utm.utm_term)},
 				 ${duration}, ${device})`;
 	} catch (e) {
-		console.error('응답 저장 실패', e);
+		console.error('저장 실패', e);
 		return new Response('db error', { status: 500 });
 	}
 	return new Response(null, { status: 204 });
