@@ -1,9 +1,6 @@
-import { error } from '@sveltejs/kit';
-import { isTypeKey, picksFor, types } from '#lib/quiz.ts';
-import type { PageLoad } from './$types';
+import { redirect } from '@sveltejs/kit';
 
-export const load: PageLoad = ({ params, url }) => {
-	if (!isTypeKey(params.type)) error(404, '없는 결과 유형이에요');
-	const zeroOnly = url.searchParams.get('z') === '1';
-	return { result: types[params.type], zeroOnly, picks: picksFor(params.type, zeroOnly) };
-};
+/** 예전 결과 페이지(공유 링크)로 들어오면 새 랜딩으로 보내요. */
+export function load(): never {
+	redirect(301, '/');
+}
