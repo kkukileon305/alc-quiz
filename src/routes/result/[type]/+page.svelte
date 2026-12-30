@@ -59,7 +59,12 @@
 	<meta property="og:title" content="나는 {r.emoji} {r.name}" />
 	<meta property="og:description" content="{r.line} — 나에게 맞는 제로 드링크 찾기" />
 	<meta property="og:type" content="website" />
-	{#if data.picks[0]?.img}<meta property="og:image" content={data.picks[0].img} />{/if}
+	{#if data.picks[0]?.img}
+		<meta property="og:image" content={data.picks[0].img} />
+		<meta name="twitter:card" content="summary_large_image" />
+	{:else}
+		<meta name="twitter:card" content="summary" />
+	{/if}
 </svelte:head>
 
 <section class="res" in:fly={{ y: 16, duration: 280 }}>
