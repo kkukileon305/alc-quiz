@@ -66,6 +66,7 @@
 	<meta property="og:title" content="나에게 맞는 제로 드링크 찾기" />
 	<meta property="og:description" content="질문 6개, 30초면 끝. 내 취향 무알콜 음료를 찾아보세요." />
 	<meta property="og:type" content="website" />
+	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 {#if step < 0}
