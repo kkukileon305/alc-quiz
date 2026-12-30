@@ -171,7 +171,7 @@
 	.pickers { margin-top: auto; padding-top: 24px; }
 	.pickers h2 { padding: 0 0 4px; }
 	.for { margin-top: 6px; font-size: 15px; }
-	.o { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 10px; background: var(--k); color: var(--w); font-size: 22px; line-height: 1.2; padding: 19px 18px; margin-top: 10px; text-align: left; cursor: pointer; text-decoration: none; }
+	.o { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 10px; background: var(--iv); color: var(--ol); font-size: 22px; line-height: 1.2; padding: 19px 18px; margin-top: 10px; text-align: left; cursor: pointer; text-decoration: none; }
 	.o:active { transform: scale(0.99); }
 	.ic { flex: none; font-size: 22px; }
 	.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -180,14 +180,14 @@
 	.qq { justify-content: space-between; }
 	.t { background: none; border: 0; font: inherit; color: inherit; min-height: 44px; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 	.again { align-self: center; margin-top: 18px; }
-	.card { background: var(--w); border-radius: 14px; overflow: hidden; margin-top: 14px; }
+	.card { background: var(--iv); color: var(--ol); border-radius: 14px; overflow: hidden; margin-top: 14px; }
 	.card img { display: block; width: 100%; height: clamp(150px, 26vh, 230px); object-fit: contain; padding: 12px 0; }
 	.cb { padding: 14px 18px 16px; }
 	.dn { font: 400 26px/1.2 'Black Han Sans', sans-serif; margin-bottom: 6px; }
 	h2.s { padding-top: 26px; font-size: 28px; }
-	.q { font: 400 26px/1.25 'Black Han Sans', sans-serif; background: var(--w); border-radius: 4px 18px 18px 18px; padding: 18px; margin-top: 10px; }
+	.q { font: 400 26px/1.25 'Black Han Sans', sans-serif; background: var(--iv); color: var(--ol); border-radius: 4px 18px 18px 18px; padding: 18px; margin-top: 10px; }
 	.g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-	.g .o { justify-content: center; background: none; color: var(--k); border: 2px solid var(--k); font-size: 17px; padding: 16px 4px; margin: 0; text-align: center; }
+	.g .o { justify-content: center; background: none; color: var(--iv); border: 2px solid var(--iv); font-size: 17px; padding: 16px 4px; margin: 0; text-align: center; }
 	small { display: block; font-size: 13px; font-weight: 500; text-align: center; margin-top: 14px; }
-	:focus-visible { outline: 4px solid #c6301f; outline-offset: 3px; }
+	:focus-visible { outline: 4px solid #e8c36a; outline-offset: 3px; }
 </style>
