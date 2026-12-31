@@ -75,6 +75,7 @@ Vercel **Storage → 데이터베이스** 또는 **Neon 콘솔**의 Tables / SQL
 | `quiz_complete` | `result_type`, `product_id`, `product_name`, `answer`, `duration_sec` | 완료율 |
 | `result_view` | 위 값 + `entry`(first / change) | 추천 노출 |
 | **`go_mycafe`** | `destination`(where_buy / no_restaurant / is_zero), `result_type`, `product_id`, `product_name`, `answer`, `link_url` | **ALCskip 사이트로 이동. 핵심 전환(주요 이벤트)** |
+| `intro_click` | – | 첫 화면 「내 논알콜 찾으러 가기」 또는 스크롤 안내를 눌러 테스트로 이동 |
 | `back_click`, `quiz_restart` | `step` / `result_type` | 뒤로, 다시 하기 |
 
 퍼널: `page_view → quiz_start → quiz_complete → go_mycafe`.
