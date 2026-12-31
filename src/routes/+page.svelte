@@ -114,7 +114,7 @@
 	{#if step === 0}
 		<section class="intro">
 			<div class="brand">
-				<svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true"><path d="M3 3h40l-6 33H9z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" /><path d="M7.4 21h31.2l-3 14.5H10.4z" fill="#F4C21B" /></svg>
+				<svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true"><path d="M3 3h40l-6 33H9z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" /><path d="M7.4 21h31.2l-3 14.5H10.4z" fill="#F5C93A" /></svg>
 				<span>ALCskip</span>
 			</div>
 			<h1 tabindex="-1" bind:this={heading}>술은 싫고<br /><em>콜라는 지겹고</em></h1>
@@ -131,7 +131,6 @@
 				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
 			</button>
 		</section>
-		<div class="fade" aria-hidden="true"></div>
 
 		<div class="pickers test">
 			<p class="step">1 / 3</p>
@@ -226,11 +225,11 @@
 	.g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 	.g .o { justify-content: center; background: none; color: var(--iv); border: 2px solid var(--iv); font-size: 17px; padding: 16px 4px; margin: 0; text-align: center; }
 	small { display: block; font-size: 13px; font-weight: 500; text-align: center; margin-top: 14px; }
-	/* 첫 화면: 노란 소개 화면 (한 화면 꽉 차게, 좌우 끝까지) */
-	.intro { --ink: #262a1c; --bur: #8a1f3a; margin: -12px calc(50% - 50vw) 0; padding: max(28px, 5svh) max(20px, calc(50vw - 215px)) 10px; min-height: 100svh; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(18px, 3.4svh, 32px); background: #ffe48a; color: var(--ink); text-align: center; }
+	/* 첫 화면: 소개 화면 (한 화면 꽉 차게) */
+	.intro { --ink: #262a1c; --bur: #8a1f3a; margin: -12px calc(50% - 50vw) 0; padding: max(28px, 5svh) max(20px, calc(50vw - 215px)) 10px; min-height: 100svh; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(18px, 3.4svh, 32px); color: var(--iv); text-align: center; }
 	.brand { display: flex; align-items: center; justify-content: center; gap: 10px; font: 700 40px/1 'Noto Sans KR', sans-serif; letter-spacing: -1px; }
 	.intro h1 { font-size: clamp(44px, 13.5vw, 60px); line-height: 1.12; margin: 0; letter-spacing: -1px; }
-	.intro h1 em { font-style: normal; color: var(--bur); }
+	.intro h1 em { font-style: normal; color: #f5dc6e; }
 	.icard { background: #f7f1e3; color: var(--ink); border-radius: 26px; padding: 22px 22px 10px; text-align: left; }
 	.card-t { text-align: center; font-size: 19px; font-weight: 700; margin-bottom: 8px; }
 	.icard ol { list-style: none; margin: 0; padding: 0; }
@@ -239,11 +238,9 @@
 	.icard .n { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bur); color: #f7f1e3; font: 700 22px/1 'Noto Sans KR', sans-serif; }
 	.icard b { display: block; font: 400 26px/1.2 'Black Han Sans', sans-serif; }
 	.icard li span:not(.n) { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; }
-	.go { width: 100%; min-height: 64px; border: 0; border-radius: 999px; background: var(--ink); color: #f7f1e3; font: 400 25px/1 'Black Han Sans', sans-serif; letter-spacing: 1px; cursor: pointer; }
+	.go { width: 100%; min-height: 64px; border: 0; border-radius: 999px; background: var(--iv); color: var(--ol); font: 400 25px/1 'Black Han Sans', sans-serif; letter-spacing: 1px; cursor: pointer; }
 	.go:active { transform: scale(0.99); }
-	/* 노란 소개 → 어두운 배경으로 자연스럽게 이어지는 띠 */
-	.fade { margin: 0 calc(50% - 50vw); height: clamp(48px, 8svh, 72px); background: linear-gradient(to bottom, #ffe48a 0%, #c9b46a 30%, #6e6a3e 62%, var(--bg) 100%); }
-	.cue { display: grid; place-items: center; margin: -10px auto 0; width: 44px; height: 44px; background: none; border: 0; color: var(--ink); opacity: 0.6; cursor: pointer; }
+	.cue { display: grid; place-items: center; margin: -10px auto 0; width: 44px; height: 44px; background: none; border: 0; color: var(--iv); opacity: 0.6; cursor: pointer; }
 	.cue svg { animation: nudge 1.6s ease-in-out infinite; }
 	@keyframes nudge { 50% { transform: translateY(6px); } }
 	@media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
