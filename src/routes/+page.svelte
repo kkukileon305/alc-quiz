@@ -9,13 +9,28 @@
 	let food = $state<FoodKey | null>(null);
 	let startedAt = 0;
 	let heading = $state<HTMLHeadingElement>();
+	let testHead = $state<HTMLHeadingElement>();
 
 	const result = $derived(moment && taste && food ? resultFor(moment, taste, food) : null);
 
 	async function show() {
 		await tick();
+		// 첫 질문으로 돌아올 때(뒤로·다시 하기)는 소개를 건너뛰고 테스트 위치로
+		if (step === 0 && testHead) {
+			testHead.scrollIntoView({ block: 'start' });
+			testHead.focus({ preventScroll: true });
+			return;
+		}
 		scrollTo(0, 0);
 		heading?.focus({ preventScroll: true });
+	}
+
+	/** 소개 화면의 '테스트 시작' 버튼: 아래 테스트로 부드럽게 이동 */
+	function goTest() {
+		track('intro_click');
+		const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		testHead?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+		testHead?.focus({ preventScroll: true });
 	}
 
 	function finish(entry: 'first' | 'change') {
@@ -95,15 +110,34 @@
 	</header>
 
 	{#if step === 0}
-		<h1 tabindex="-1" bind:this={heading}>알쓰도<br />취향이<br />있거든요.</h1>
-		<p>언제까지 술자리에서 콜라만 마실 건가요?<br />당신에게 어울리는 논알콜을 골라드릴게요.</p>
-		<div class="hero" aria-hidden="true">
-			{#each HERO as d, i (d.id)}
-				<span class="can c{i}" style="background:{d.bg}"><img src={d.img} alt="" /></span>
-			{/each}
-		</div>
-		<div class="pickers">
-			<h2>오늘은 어떤 자리인가요?</h2>
+		<section class="intro">
+			<h1 tabindex="-1" bind:this={heading}>알쓰도<br />취향이<br />있거든요.</h1>
+			<p>언제까지 술자리에서 콜라만 마실 건가요?<br />당신에게 어울리는 논알콜을 골라드릴게요.</p>
+			<div class="hero" aria-hidden="true">
+				{#each HERO as d, i (d.id)}
+					<span class="can c{i}" style="background:{d.bg}"><img src={d.img} alt="" /></span>
+				{/each}
+			</div>
+			<button class="o cta" type="button" onclick={goTest}>내 논알콜 찾으러 가기</button>
+			<button class="cue" type="button" onclick={goTest} aria-label="아래 테스트로 이동">
+				<span>스크롤해서 테스트 시작</span>
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+			</button>
+		</section>
+
+		<section class="why" aria-label="ALCskip 소개">
+			<p class="eyebrow">ALCskip은요</p>
+			<h2>술은 못 해도,<br />건배는 같이 하고 싶다면</h2>
+			<ul>
+				<li><b>0.00</b><span>알콜이 전혀 없는 음료만 골라요. 0.0과 0.00은 달라요.</span></li>
+				<li><b>3문항</b><span>자리, 맛, 안주만 고르면 30초 안에 끝나요.</span></li>
+				<li><b>어디서</b><span>마트·편의점·식당 어디서 찾는지까지 알려 드려요.</span></li>
+			</ul>
+		</section>
+
+		<div class="pickers test">
+			<p class="step">1 / 3</p>
+			<h2 tabindex="-1" bind:this={testHead}>오늘은 어떤 자리인가요?</h2>
 			{#each MOMENTS as o (o.key)}
 				<button class="o" type="button" onclick={() => answer('moment', o.key)}><span class="ic" aria-hidden="true">{o.icon}</span>{o.label}</button>
 			{/each}
@@ -196,15 +230,32 @@
 	small { display: block; font-size: 13px; font-weight: 500; text-align: center; margin-top: 14px; }
 	/* 첫 화면 음료 콜라주 */
 	.hero { position: relative; height: clamp(120px, 18svh, 160px); margin: 14px -4px 0; }
-	.can { position: absolute; top: 50%; width: 24%; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); animation: bob 4.8s ease-in-out infinite; }
+	.can { position: absolute; top: 50%; width: 27%; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); animation: bob 4.8s ease-in-out infinite; }
 	.can img { width: 100%; height: 100%; object-fit: contain; padding: 10% 8%; }
 	.c0 { left: 0; --r: -10deg; --y: -58%; animation-delay: 0s; }
-	.c1 { left: 19%; --r: 6deg; --y: -36%; z-index: 2; animation-delay: -1.2s; }
-	.c2 { left: 38%; --r: -3deg; --y: -64%; z-index: 3; animation-delay: -2.4s; }
-	.c3 { left: 57%; --r: 8deg; --y: -40%; z-index: 2; animation-delay: -0.6s; }
+	.c1 { left: 18%; --r: 6deg; --y: -36%; z-index: 2; animation-delay: -1.2s; }
+	.c2 { left: 37%; --r: -3deg; --y: -64%; z-index: 3; animation-delay: -2.4s; }
+	.c3 { left: 55%; --r: 8deg; --y: -40%; z-index: 2; animation-delay: -0.6s; }
 	.c4 { right: 0; --r: -7deg; --y: -56%; animation-delay: -3s; }
 	.can { transform: translateY(var(--y)) rotate(var(--r)); }
 	@keyframes bob { 50% { transform: translateY(calc(var(--y) - 8px)) rotate(calc(var(--r) * 1.15)); } }
 	@media (prefers-reduced-motion: reduce) { .can { animation: none; } }
+	/* 첫 화면: 소개 → 스크롤 → 테스트 */
+	.intro { min-height: calc(100svh - 68px); display: flex; flex-direction: column; padding-bottom: 8px; }
+	.intro .hero { flex: 1 0 auto; min-height: clamp(150px, 24svh, 230px); height: auto; margin-top: 18px; }
+	.cta { justify-content: center; margin-top: 18px; text-align: center; }
+	.cue { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 10px auto 0; padding: 6px 12px; min-height: 44px; background: none; border: 0; color: inherit; font-size: 13px; font-weight: 500; opacity: 0.85; cursor: pointer; }
+	.cue svg { animation: nudge 1.6s ease-in-out infinite; }
+	@keyframes nudge { 50% { transform: translateY(6px); } }
+	.why { margin-top: 40px; padding: 26px 22px; border-radius: 18px; background: rgb(246 239 224 / 0.07); border: 1px solid rgb(246 239 224 / 0.16); }
+	.eyebrow { font-size: 13px; letter-spacing: 1px; opacity: 0.75; }
+	.why h2 { font-size: 26px; line-height: 1.25; margin-top: 6px; }
+	.why ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+	.why li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: baseline; }
+	.why li b { font: 400 24px/1 'Black Han Sans', sans-serif; }
+	.why li span { font-size: 15px; font-weight: 500; line-height: 1.5; }
+	.test { margin-top: 0; padding-top: 48px; scroll-margin-top: 8px; }
+	.test h2 { scroll-margin-top: 52px; }
+	@media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
 	:focus-visible { outline: 4px solid #e8c36a; outline-offset: 3px; }
 </style>
