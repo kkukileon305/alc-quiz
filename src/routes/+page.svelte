@@ -2,6 +2,7 @@
 	import { FOODS, MOMENTS, QUESTIONS, TASTES, questionUrl, resultFor, type FoodKey, type MomentKey, type QuestionKey, type TasteKey } from '#lib/landing.ts';
 	import { getUtm, sendResponse, sessionId, track } from '#lib/track.ts';
 	import { tick } from 'svelte';
+	import Logo from '#lib/Logo.svelte';
 
 	let step = $state(0); // 0: 자리, 1: 맛, 2: 안주, 3: 결과
 	let moment = $state<MomentKey | null>(null);
@@ -106,17 +107,14 @@
 <main class="lp">
 	{#if step > 0}
 		<header>
-			<a class="logo" href="/" aria-label="ALCskip 처음으로"><s>ALC</s>skip</a>
+			<a class="home" href="/" aria-label="ALCskip 처음으로"><Logo /></a>
 			<button class="t" type="button" onclick={back}>뒤로</button>
 		</header>
 	{/if}
 
 	{#if step === 0}
 		<section class="intro">
-			<div class="brand">
-				<svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true"><path d="M3 3h40l-6 33H9z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" /><path d="M7.4 21h31.2l-3 14.5H10.4z" fill="#F5C93A" /></svg>
-				<span>ALCskip</span>
-			</div>
+			<div class="brand" role="img" aria-label="ALCskip"><Logo size="lg" stacked /></div>
 			<h1 tabindex="-1" bind:this={heading}>술은 싫고<br /><em>콜라는 지겹고</em></h1>
 			<div class="icard">
 				<p class="card-t">ALCskip이 대신 해드려요</p>
@@ -126,7 +124,7 @@
 					<li><span class="n">3</span><div><b>맞춰줘요</b><span>안주 14가지 궁합</span></div></li>
 				</ol>
 			</div>
-			<button class="go" type="button" onclick={goTest}>내 한 잔 찾기</button>
+			<button class="go" type="button" onclick={goTest}>나만의 논알콜 찾기</button>
 			<button class="cue" type="button" onclick={goTest} aria-label="아래 테스트로 이동">
 				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
 			</button>
@@ -196,7 +194,7 @@
 <style>
 	.lp { max-width: 430px; min-height: 100svh; margin: auto; padding: 12px 20px 24px; display: flex; flex-direction: column; }
 	header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
-	.logo { font: 700 28px/1 Gaegu, cursive; color: inherit; text-decoration: none; }
+	.home { text-decoration: none; display: inline-flex; }
 	h1, h2, .o { font-family: 'Black Han Sans', sans-serif; font-weight: 400; margin: 0; outline: 0; }
 	h1 { font-size: clamp(42px, 13vw, 56px); line-height: 1.06; margin: 14px 0 12px; }
 	h1.qh { font-size: clamp(38px, 11.5vw, 50px); margin-top: 4px; }
@@ -227,8 +225,8 @@
 	small { display: block; font-size: 13px; font-weight: 500; text-align: center; margin-top: 14px; }
 	/* 첫 화면: 소개 화면 (한 화면 꽉 차게) */
 	.intro { --ink: #262a1c; --bur: #8a1f3a; margin: -12px calc(50% - 50vw) 0; padding: max(28px, 5svh) max(20px, calc(50vw - 215px)) 10px; min-height: 100svh; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(18px, 3.4svh, 32px); color: var(--iv); text-align: center; }
-	.brand { display: flex; align-items: center; justify-content: center; gap: 10px; font: 700 40px/1 'Noto Sans KR', sans-serif; letter-spacing: -1px; }
-	.intro h1 { font-size: clamp(44px, 13.5vw, 60px); line-height: 1.12; margin: 0; letter-spacing: -1px; }
+	.brand { display: flex; justify-content: center; }
+	.intro h1 { font-size: clamp(40px, min(13.5vw, 7.4svh), 60px); line-height: 1.12; margin: 0; letter-spacing: -1px; }
 	.intro h1 em { font-style: normal; color: #f5dc6e; }
 	.icard { background: #f7f1e3; color: var(--ink); border-radius: 26px; padding: 22px 22px 10px; text-align: left; }
 	.card-t { text-align: center; font-size: 19px; font-weight: 700; margin-bottom: 8px; }
@@ -239,6 +237,17 @@
 	.icard b { display: block; font: 400 26px/1.2 'Black Han Sans', sans-serif; }
 	.icard li span:not(.n) { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; }
 	.go { width: 100%; min-height: 64px; border: 0; border-radius: 999px; background: var(--iv); color: var(--ol); font: 400 25px/1 'Black Han Sans', sans-serif; letter-spacing: 1px; cursor: pointer; }
+	/* 키 작은 화면(아이폰 SE 등): 버튼까지 첫 화면에 들어오게 촘촘하게 */
+	@media (max-height: 720px) {
+		.intro { gap: 14px; padding-top: 16px; }
+		.icard { padding: 16px 18px 6px; border-radius: 22px; }
+		.card-t { font-size: 17px; margin-bottom: 4px; }
+		.icard li { padding: 9px 4px; gap: 14px; }
+		.icard .n { width: 40px; height: 40px; font-size: 19px; }
+		.icard b { font-size: 22px; }
+		.icard li span:not(.n) { font-size: 15px; }
+		.go { min-height: 56px; font-size: 22px; }
+	}
 	.go:active { transform: scale(0.99); }
 	.cue { display: grid; place-items: center; margin: -10px auto 0; width: 44px; height: 44px; background: none; border: 0; color: var(--iv); opacity: 0.6; cursor: pointer; }
 	.cue svg { animation: nudge 1.6s ease-in-out infinite; }
