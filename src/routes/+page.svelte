@@ -242,12 +242,12 @@
 	.go { width: 100%; min-height: 64px; border: 0; border-radius: 999px; background: var(--ink); color: #f7f1e3; font: 400 25px/1 'Black Han Sans', sans-serif; letter-spacing: 1px; cursor: pointer; }
 	.go:active { transform: scale(0.99); }
 	/* 노란 소개 → 어두운 배경으로 자연스럽게 이어지는 띠 */
-	.fade { margin: 0 calc(50% - 50vw); height: clamp(120px, 22svh, 200px); background: linear-gradient(to bottom, #ffe48a 0%, #c9b46a 30%, #6e6a3e 62%, var(--bg) 100%); }
+	.fade { margin: 0 calc(50% - 50vw); height: clamp(48px, 8svh, 72px); background: linear-gradient(to bottom, #ffe48a 0%, #c9b46a 30%, #6e6a3e 62%, var(--bg) 100%); }
 	.cue { display: grid; place-items: center; margin: -10px auto 0; width: 44px; height: 44px; background: none; border: 0; color: var(--ink); opacity: 0.6; cursor: pointer; }
 	.cue svg { animation: nudge 1.6s ease-in-out infinite; }
 	@keyframes nudge { 50% { transform: translateY(6px); } }
 	@media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
-	.test { margin-top: 0; padding-top: 8px; scroll-margin-top: 8px; }
+	.test { margin-top: 0; padding-top: 24px; scroll-margin-top: 8px; }
 	.test h2 { scroll-margin-top: 52px; }
 	:focus-visible { outline: 4px solid #e8c36a; outline-offset: 3px; }
 </style>
