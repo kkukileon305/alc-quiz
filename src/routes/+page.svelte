@@ -3,6 +3,7 @@
 	import { getUtm, sendResponse, sessionId, track } from '#lib/track.ts';
 	import { tick } from 'svelte';
 	import Logo from '#lib/Logo.svelte';
+	import { SITE } from '#lib/site.ts';
 
 	let step = $state(0); // 0: 자리, 1: 맛, 2: 안주, 3: 결과
 	let moment = $state<MomentKey | null>(null);
@@ -101,7 +102,12 @@
 	<meta property="og:title" content="알쓰도 취향이 있거든요 · ALCskip" />
 	<meta property="og:description" content="질문 3개면 나에게 어울리는 논알콜을 골라 드려요." />
 	<meta property="og:type" content="website" />
-	<meta name="twitter:card" content="summary" />
+	<meta property="og:image" content="{SITE}/wp-content/uploads/2026/12/alcskip-og.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="ALCskip 로고와 '알콜은 스킵, 건배는 킵!' 문구" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="{SITE}/wp-content/uploads/2026/12/alcskip-og.jpg" />
 </svelte:head>
 
 <main class="lp">
@@ -114,7 +120,7 @@
 
 	{#if step === 0}
 		<section class="intro">
-			<div class="brand" role="img" aria-label="ALCskip"><Logo size="lg" stacked /></div>
+			<div class="brand"><Logo stacked /></div>
 			<h1 tabindex="-1" bind:this={heading}>술은 싫고<br /><em>콜라는 지겹고</em></h1>
 			<div class="icard">
 				<p class="card-t">ALCskip이 대신 해드려요</p>
