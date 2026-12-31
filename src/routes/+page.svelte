@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FOODS, MOMENTS, QUESTIONS, TASTES, questionUrl, resultFor, type FoodKey, type MomentKey, type QuestionKey, type TasteKey } from '#lib/landing.ts';
+	import { FOODS, HERO, MOMENTS, QUESTIONS, TASTES, questionUrl, resultFor, type FoodKey, type MomentKey, type QuestionKey, type TasteKey } from '#lib/landing.ts';
 	import { getUtm, sendResponse, sessionId, track } from '#lib/track.ts';
 	import { tick } from 'svelte';
 
@@ -97,6 +97,11 @@
 	{#if step === 0}
 		<h1 tabindex="-1" bind:this={heading}>알쓰도<br />취향이<br />있거든요.</h1>
 		<p>언제까지 술자리에서 콜라만 마실 건가요?<br />당신에게 어울리는 논알콜을 골라드릴게요.</p>
+		<div class="hero" aria-hidden="true">
+			{#each HERO as d, i (d.id)}
+				<span class="can c{i}" style="background:{d.bg}"><img src={d.img} alt="" /></span>
+			{/each}
+		</div>
 		<div class="pickers">
 			<h2>오늘은 어떤 자리인가요?</h2>
 			{#each MOMENTS as o (o.key)}
@@ -168,7 +173,7 @@
 	h2 { font-size: 30px; line-height: 1.15; }
 	p { margin: 0; }
 	.step { margin-top: 8px; font-size: 14px; letter-spacing: 1px; }
-	.pickers { margin-top: auto; padding-top: 24px; }
+	.pickers { margin-top: auto; padding-top: 18px; }
 	.pickers h2 { padding: 0 0 4px; }
 	.for { margin-top: 6px; font-size: 15px; }
 	.o { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 10px; background: var(--iv); color: var(--ol); font-size: 22px; line-height: 1.2; padding: 19px 18px; margin-top: 10px; text-align: left; cursor: pointer; text-decoration: none; }
@@ -189,5 +194,17 @@
 	.g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 	.g .o { justify-content: center; background: none; color: var(--iv); border: 2px solid var(--iv); font-size: 17px; padding: 16px 4px; margin: 0; text-align: center; }
 	small { display: block; font-size: 13px; font-weight: 500; text-align: center; margin-top: 14px; }
+	/* 첫 화면 음료 콜라주 */
+	.hero { position: relative; height: clamp(120px, 18svh, 160px); margin: 14px -4px 0; }
+	.can { position: absolute; top: 50%; width: 24%; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); animation: bob 4.8s ease-in-out infinite; }
+	.can img { width: 100%; height: 100%; object-fit: contain; padding: 10% 8%; }
+	.c0 { left: 0; --r: -10deg; --y: -58%; animation-delay: 0s; }
+	.c1 { left: 19%; --r: 6deg; --y: -36%; z-index: 2; animation-delay: -1.2s; }
+	.c2 { left: 38%; --r: -3deg; --y: -64%; z-index: 3; animation-delay: -2.4s; }
+	.c3 { left: 57%; --r: 8deg; --y: -40%; z-index: 2; animation-delay: -0.6s; }
+	.c4 { right: 0; --r: -7deg; --y: -56%; animation-delay: -3s; }
+	.can { transform: translateY(var(--y)) rotate(var(--r)); }
+	@keyframes bob { 50% { transform: translateY(calc(var(--y) - 8px)) rotate(calc(var(--r) * 1.15)); } }
+	@media (prefers-reduced-motion: reduce) { .can { animation: none; } }
 	:focus-visible { outline: 4px solid #e8c36a; outline-offset: 3px; }
 </style>
