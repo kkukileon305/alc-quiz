@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FOODS, HERO, MOMENTS, QUESTIONS, TASTES, questionUrl, resultFor, type FoodKey, type MomentKey, type QuestionKey, type TasteKey } from '#lib/landing.ts';
+	import { FOODS, MOMENTS, QUESTIONS, TASTES, questionUrl, resultFor, type FoodKey, type MomentKey, type QuestionKey, type TasteKey } from '#lib/landing.ts';
 	import { getUtm, sendResponse, sessionId, track } from '#lib/track.ts';
 	import { tick } from 'svelte';
 
@@ -104,36 +104,34 @@
 </svelte:head>
 
 <main class="lp">
-	<header>
-		<a class="logo" href="/" aria-label="ALCskip 처음으로"><s>ALC</s>skip</a>
-		{#if step > 0}<button class="t" type="button" onclick={back}>뒤로</button>{/if}
-	</header>
+	{#if step > 0}
+		<header>
+			<a class="logo" href="/" aria-label="ALCskip 처음으로"><s>ALC</s>skip</a>
+			<button class="t" type="button" onclick={back}>뒤로</button>
+		</header>
+	{/if}
 
 	{#if step === 0}
 		<section class="intro">
-			<h1 tabindex="-1" bind:this={heading}>알쓰도<br />취향이<br />있거든요.</h1>
-			<p>언제까지 술자리에서 콜라만 마실 건가요?<br />당신에게 어울리는 논알콜을 골라드릴게요.</p>
-			<div class="hero" aria-hidden="true">
-				{#each HERO as d, i (d.id)}
-					<span class="can c{i}" style="background:{d.bg}"><img src={d.img} alt="" /></span>
-				{/each}
+			<div class="brand">
+				<svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true"><path d="M3 3h40l-6 33H9z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" /><path d="M7.4 21h31.2l-3 14.5H10.4z" fill="#F4C21B" /></svg>
+				<span>ALCskip</span>
 			</div>
-			<button class="o cta" type="button" onclick={goTest}>내 논알콜 찾으러 가기</button>
+			<h1 tabindex="-1" bind:this={heading}>술은 싫고<br /><em>콜라는 지겹고</em></h1>
+			<div class="icard">
+				<p class="card-t">ALCskip이 대신 해드려요</p>
+				<ol>
+					<li><span class="n">1</span><div><b>골라주고</b><span>자리에 맞는 논알콜 추천</span></div></li>
+					<li><span class="n">2</span><div><b>찾아주고</b><span>전국 논알콜 매장 지도</span></div></li>
+					<li><span class="n">3</span><div><b>맞춰줘요</b><span>안주 14가지 궁합</span></div></li>
+				</ol>
+			</div>
+			<button class="go" type="button" onclick={goTest}>내 한 잔 찾기</button>
 			<button class="cue" type="button" onclick={goTest} aria-label="아래 테스트로 이동">
-				<span>스크롤해서 테스트 시작</span>
 				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
 			</button>
 		</section>
-
-		<section class="why" aria-label="ALCskip 소개">
-			<p class="eyebrow">ALCskip은요</p>
-			<h2>술은 못 해도,<br />건배는 같이 하고 싶다면</h2>
-			<ul>
-				<li><b>0.00</b><span>알콜이 전혀 없는 음료만 골라요. 0.0과 0.00은 달라요.</span></li>
-				<li><b>3문항</b><span>자리, 맛, 안주만 고르면 30초 안에 끝나요.</span></li>
-				<li><b>어디서</b><span>마트·편의점·식당 어디서 찾는지까지 알려 드려요.</span></li>
-			</ul>
-		</section>
+		<div class="fade" aria-hidden="true"></div>
 
 		<div class="pickers test">
 			<p class="step">1 / 3</p>
@@ -228,34 +226,28 @@
 	.g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 	.g .o { justify-content: center; background: none; color: var(--iv); border: 2px solid var(--iv); font-size: 17px; padding: 16px 4px; margin: 0; text-align: center; }
 	small { display: block; font-size: 13px; font-weight: 500; text-align: center; margin-top: 14px; }
-	/* 첫 화면 음료 콜라주 */
-	.hero { position: relative; height: clamp(120px, 18svh, 160px); margin: 14px -4px 0; }
-	.can { position: absolute; top: 50%; width: 27%; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); animation: bob 4.8s ease-in-out infinite; }
-	.can img { width: 100%; height: 100%; object-fit: contain; padding: 10% 8%; }
-	.c0 { left: 0; --r: -10deg; --y: -58%; animation-delay: 0s; }
-	.c1 { left: 18%; --r: 6deg; --y: -36%; z-index: 2; animation-delay: -1.2s; }
-	.c2 { left: 37%; --r: -3deg; --y: -64%; z-index: 3; animation-delay: -2.4s; }
-	.c3 { left: 55%; --r: 8deg; --y: -40%; z-index: 2; animation-delay: -0.6s; }
-	.c4 { right: 0; --r: -7deg; --y: -56%; animation-delay: -3s; }
-	.can { transform: translateY(var(--y)) rotate(var(--r)); }
-	@keyframes bob { 50% { transform: translateY(calc(var(--y) - 8px)) rotate(calc(var(--r) * 1.15)); } }
-	@media (prefers-reduced-motion: reduce) { .can { animation: none; } }
-	/* 첫 화면: 소개 → 스크롤 → 테스트 */
-	.intro { min-height: calc(100svh - 68px); display: flex; flex-direction: column; padding-bottom: 8px; }
-	.intro .hero { flex: 1 0 auto; min-height: clamp(150px, 24svh, 230px); height: auto; margin-top: 18px; }
-	.cta { justify-content: center; margin-top: 18px; text-align: center; }
-	.cue { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 10px auto 0; padding: 6px 12px; min-height: 44px; background: none; border: 0; color: inherit; font-size: 13px; font-weight: 500; opacity: 0.85; cursor: pointer; }
+	/* 첫 화면: 노란 소개 화면 (한 화면 꽉 차게, 좌우 끝까지) */
+	.intro { --ink: #262a1c; --bur: #8a1f3a; margin: -12px calc(50% - 50vw) 0; padding: max(28px, 5svh) max(20px, calc(50vw - 215px)) 10px; min-height: 100svh; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(18px, 3.4svh, 32px); background: #ffe48a; color: var(--ink); text-align: center; }
+	.brand { display: flex; align-items: center; justify-content: center; gap: 10px; font: 700 40px/1 'Noto Sans KR', sans-serif; letter-spacing: -1px; }
+	.intro h1 { font-size: clamp(44px, 13.5vw, 60px); line-height: 1.12; margin: 0; letter-spacing: -1px; }
+	.intro h1 em { font-style: normal; color: var(--bur); }
+	.icard { background: #f7f1e3; color: var(--ink); border-radius: 26px; padding: 22px 22px 10px; text-align: left; }
+	.card-t { text-align: center; font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+	.icard ol { list-style: none; margin: 0; padding: 0; }
+	.icard li { display: flex; align-items: center; gap: 18px; padding: 14px 4px; }
+	.icard li + li { border-top: 1.5px solid #e6dcc4; }
+	.icard .n { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bur); color: #f7f1e3; font: 700 22px/1 'Noto Sans KR', sans-serif; }
+	.icard b { display: block; font: 400 26px/1.2 'Black Han Sans', sans-serif; }
+	.icard li span:not(.n) { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; }
+	.go { width: 100%; min-height: 64px; border: 0; border-radius: 999px; background: var(--ink); color: #f7f1e3; font: 400 25px/1 'Black Han Sans', sans-serif; letter-spacing: 1px; cursor: pointer; }
+	.go:active { transform: scale(0.99); }
+	/* 노란 소개 → 어두운 배경으로 자연스럽게 이어지는 띠 */
+	.fade { margin: 0 calc(50% - 50vw); height: clamp(120px, 22svh, 200px); background: linear-gradient(to bottom, #ffe48a 0%, #c9b46a 30%, #6e6a3e 62%, var(--bg) 100%); }
+	.cue { display: grid; place-items: center; margin: -10px auto 0; width: 44px; height: 44px; background: none; border: 0; color: var(--ink); opacity: 0.6; cursor: pointer; }
 	.cue svg { animation: nudge 1.6s ease-in-out infinite; }
 	@keyframes nudge { 50% { transform: translateY(6px); } }
-	.why { margin-top: 40px; padding: 26px 22px; border-radius: 18px; background: rgb(246 239 224 / 0.07); border: 1px solid rgb(246 239 224 / 0.16); }
-	.eyebrow { font-size: 13px; letter-spacing: 1px; opacity: 0.75; }
-	.why h2 { font-size: 26px; line-height: 1.25; margin-top: 6px; }
-	.why ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
-	.why li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: baseline; }
-	.why li b { font: 400 24px/1 'Black Han Sans', sans-serif; }
-	.why li span { font-size: 15px; font-weight: 500; line-height: 1.5; }
-	.test { margin-top: 0; padding-top: 48px; scroll-margin-top: 8px; }
-	.test h2 { scroll-margin-top: 52px; }
 	@media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
+	.test { margin-top: 0; padding-top: 8px; scroll-margin-top: 8px; }
+	.test h2 { scroll-margin-top: 52px; }
 	:focus-visible { outline: 4px solid #e8c36a; outline-offset: 3px; }
 </style>
