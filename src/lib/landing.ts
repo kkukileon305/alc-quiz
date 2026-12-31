@@ -89,6 +89,9 @@ export function resultFor(moment: MomentKey, taste: TasteKey, food: FoodKey): Re
 	return { type, title: TYPES[type], id, name: P[id].name.replace(' (캔)', ''), img: P[id].img, bg: BG[id], why: DRINK_WHY[id], tip: FOOD_TIP[food] };
 }
 
+/** 첫 화면 콜라주에 쓰는 음료 (맥주·레몬·과일·와인 골고루) */
+export const HERO: { id: DrinkId; img: string; bg: string }[] = (['terra-zero', 'cass-lemon-zero', 'lpb-syrah', 'hite-pomelo', 'lpb-blanc'] as DrinkId[]).map((id) => ({ id, img: P[id].img, bg: BG[id] }));
+
 export const isKey = <K extends string>(list: Option<K>[], v: unknown): v is K => list.some((o) => o.key === v);
 export const isTypeKey = (v: unknown): v is TypeKey => typeof v === 'string' && v in TYPES;
 export const isDrinkId = (v: unknown): v is DrinkId => typeof v === 'string' && v in DRINK_WHY;
